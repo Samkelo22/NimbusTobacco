@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book and pay | Nimbus Tobacco</title>
+<meta name="description" content="Book a Nimbus Tobacco hookah setup and pay by card, EFT or on the day.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/book.css">
+</head>
+<body>
+
+<canvas id="smoke" aria-hidden="true"></canvas>
+
+<!-- ============ HEADER ============ -->
+<header id="top">
+  <a href="index.html" class="h-logo" aria-label="Nimbus Tobacco home"><img src="img/logo-red.png" alt=""></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="book.html" class="nav-book" aria-current="page">Book now</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <h1 class="wide">Book your setup</h1>
+    <p class="book-intro">Pick your pipes, tell us about the event and choose how you'd like to pay. We'll confirm everything on WhatsApp.</p>
+  </div>
+
+  <!-- Shown when someone comes back from PayFast -->
+  <div class="pay-banner" id="payBanner" hidden role="status"></div>
+
+  <!-- ============ BOOKING FORM ============ -->
+  <form class="book" id="bookForm" novalidate>
+    <div class="book-steps">
+
+      <!-- 1. Setup -->
+      <fieldset class="step">
+        <legend><span class="step-no">1</span>Choose your setup</legend>
+
+        <div class="svc-pick" role="radiogroup" aria-label="Type of service">
+          <label class="pick">
+            <input type="radio" name="service" value="Rental with attendant" checked>
+            <span><strong>Rental with attendant</strong><small>We set up and look after the hookahs at your event</small></span>
+          </label>
+          <label class="pick">
+            <input type="radio" name="service" value="Delivery only">
+            <span><strong>Delivery only</strong><small>We drop off ready-to-go hookahs and collect them later</small></span>
+          </label>
+        </div>
+
+        <ul class="qty-list" id="qtyList">
+          <!-- filled in by js/book.js from the price list -->
+        </ul>
+        <p class="field-error" id="qtyError" hidden>Add at least one pipe to your booking.</p>
+      </fieldset>
+
+      <!-- 2. Event details -->
+      <fieldset class="step">
+        <legend><span class="step-no">2</span>Event details</legend>
+        <div class="fields">
+          <label class="f">
+            <span>Your name</span>
+            <input name="name" autocomplete="name" required>
+            <em class="field-error">Enter your name.</em>
+          </label>
+          <label class="f">
+            <span>WhatsApp number</span>
+            <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 068 123 4567" required pattern="[0-9+ ]{10,15}">
+            <em class="field-error">Enter a number we can WhatsApp, like 068 123 4567.</em>
+          </label>
+          <label class="f">
+            <span>Email <i>(optional)</i></span>
+            <input name="email" type="email" autocomplete="email">
+            <em class="field-error">Check the email address.</em>
+          </label>
+          <label class="f">
+            <span>Number of guests</span>
+            <input name="guests" type="number" min="1" inputmode="numeric" placeholder="Roughly is fine">
+          </label>
+          <label class="f">
+            <span>Date</span>
+            <input name="date" type="date" required>
+            <em class="field-error">Pick the date of your event.</em>
+          </label>
+          <label class="f">
+            <span>Start time</span>
+            <input name="time" type="time" required>
+            <em class="field-error">Pick a start time.</em>
+          </label>
+          <label class="f f-full">
+            <span>Venue address</span>
+            <input name="address" autocomplete="street-address" placeholder="Street, suburb, city" required>
+            <em class="field-error">Tell us where to bring the hookahs.</em>
+          </label>
+          <label class="f f-full">
+            <span>Anything else? <i>(optional)</i></span>
+            <textarea name="notes" rows="3" placeholder="Favourite flavours, gate codes, parking…"></textarea>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- 3. Payment -->
+      <fieldset class="step">
+        <legend><span class="step-no">3</span>How you'll pay</legend>
+        <div class="pay-pick" id="payPick" role="radiogroup" aria-label="Payment method">
+          <!-- filled in by js/book.js from the payment settings -->
+        </div>
+        <p class="field-error" id="payError" hidden>Choose how you'd like to pay.</p>
+
+        <label class="agree">
+          <input type="checkbox" name="adult" required>
+          <span>I'm 18 or older, and I understand the booking is confirmed once Nimbus replies on WhatsApp.</span>
+        </label>
+        <p class="field-error" id="adultError" hidden>Please confirm you're 18 or older.</p>
+      </fieldset>
+    </div>
+
+    <!-- Summary -->
+    <aside class="summary on-red" data-tone="red" aria-live="polite">
+      <h2 class="wide">Your booking</h2>
+      <ul class="sum-lines" id="sumLines"><li class="sum-empty">Nothing added yet</li></ul>
+      <div class="sum-total"><span>Total</span><strong class="wide" id="sumTotal">R0</strong></div>
+      <button type="submit" class="btn btn-white sum-btn" id="submitBtn">Confirm booking</button>
+      <p class="sum-note" id="sumNote">Your booking details open in WhatsApp so you can send them to us.</p>
+    </aside>
+  </form>
+
+  <!-- ============ AFTER BOOKING ============ -->
+  <section class="done" id="done" hidden tabindex="-1">
+    <div class="done-card">
+      <p class="done-ref">Booking reference <strong id="doneRef"></strong></p>
+      <h2 class="wide" id="doneTitle">Booking sent</h2>
+      <p id="doneText"></p>
+      <div id="doneAction"></div>
+      <p class="done-small">Didn't WhatsApp open? <a href="#" id="resendWa" target="_blank" rel="noopener">Send your booking again</a>.</p>
+    </div>
+  </section>
+
+  <!-- PayFast checkout form (filled and submitted by js/book.js) -->
+  <form id="payfastForm" method="post" hidden></form>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer data-tone="red">
+  <div class="f-top">
+    <img src="img/logo-white.png" alt="Nimbus Tobacco" loading="eager">
+    <ul class="f-contact">
+      <li><span>Call or WhatsApp</span><a href="tel:+27682544953">068 254 4953</a></li>
+      <li><span>Instagram</span><a href="https://instagram.com/nimbus_rentals" target="_blank" rel="noopener">@nimbus_rentals</a></li>
+      <li><span>Email</span><a href="mailto:rentalsnimbus@gmail.com">rentalsnimbus@gmail.com</a></li>
+    </ul>
+  </div>
+  <div class="f-bottom">
+    <span>&copy; <span id="yr">2026</span> Nimbus Tobacco</span>
+    <span>For adults 18+ only. Smoking is harmful to your health.</span>
+  </div>
+</footer>
+<script src="js/smoke.js"></script>
+<script src="js/main.js"></script>
+<script src="js/book.js"></script>
+</body>
+</html>
