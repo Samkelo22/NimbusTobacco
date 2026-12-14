@@ -3,11 +3,10 @@
    - welcome screen (home page only, once per visit)
    - header background on scroll
    - mobile menu
-   - smoky fade between pages
+   - fade between pages
    ========================================================= */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const smoke = window.NimbusSmoke;
 
   /* ---------- footer year ---------- */
   const yr = document.getElementById('yr');
@@ -23,23 +22,14 @@
       welcome.remove();
     } else {
       document.body.style.overflow = 'hidden';
-      setTimeout(() => smoke && smoke.startAmbient(), 400);
 
       const enter = document.getElementById('enter');
       enter.focus({ preventScroll: true });
       enter.addEventListener('click', () => {
-        const r = enter.getBoundingClientRect();
-        // one big exhale that clears the screen
-        if (smoke) {
-          smoke.stopAmbient();
-          for (let i = 0; i < 5; i++) {
-            setTimeout(() => smoke.puff(r.left + r.width / 2, r.top + r.height / 2, 22, 2.4 + i * .4), i * 70);
-          }
-        }
         welcome.classList.add('gone');
         document.body.style.overflow = '';
         try { sessionStorage.setItem('nimbus-in', '1'); } catch (e) {}
-        setTimeout(() => welcome.remove(), 1700);
+        setTimeout(() => welcome.remove(), 900);
       });
     }
   }
@@ -68,14 +58,13 @@
   });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
-  /* ---------- smoky fade between pages ---------- */
+  /* ---------- fade between pages ---------- */
   document.querySelectorAll('a[href$=".html"]').forEach(a => {
     a.addEventListener('click', e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
       const href = a.getAttribute('href');
       if (reduce) return;
       e.preventDefault();
-      if (smoke) smoke.puff(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, 26, 1.8, !a.closest('[data-tone="red"], nav.open'));
       document.body.classList.add('leaving');
       setTimeout(() => { location.href = href; }, 350);
     });

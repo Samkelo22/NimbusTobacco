@@ -15,7 +15,6 @@ css/style.css    All the colours, fonts and layout.
                  The colours are at the top under :root
                  (--red is the Nimbus logo red).
 
-js/smoke.js      The smoke effect (tap or click anywhere to blow smoke)
 js/main.js       Welcome screen, mobile menu, header and page fades
 js/book.js       Booking form and payments. ALL SETTINGS ARE AT THE TOP:
                  prices, WhatsApp number, PayFast details, bank details.
