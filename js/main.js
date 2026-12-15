@@ -45,6 +45,7 @@
   const menuBtn = document.getElementById('menuBtn');
   function closeMenu() {
     nav.classList.remove('open');
+    document.body.style.overflow = '';
     header.classList.remove('menu-open');
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.textContent = 'Menu';
@@ -52,6 +53,7 @@
   menuBtn.addEventListener('click', () => {
     const open = !nav.classList.contains('open');
     nav.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';  // stop the page scrolling behind the open menu
     header.classList.toggle('menu-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.textContent = open ? 'Close' : 'Menu';
